@@ -14,7 +14,7 @@ export default class Home extends Component {
     UserService.getPublicContent().then(
       response => {
         this.setState({
-          content: response.data
+          content: Array.isArray(response.data) ? response.data : []
         });
       },
       error => {
@@ -32,7 +32,7 @@ export default class Home extends Component {
   render() {
     return (
       <div className="container">
-        {this.state.content.map((item) => (
+        {(Array.isArray(this.state.content) ? this.state.content : []).map((item) => (
         <header className="jumbotron">
           <div className="row justify-content-between">
             <h3>{item.title}</h3>
